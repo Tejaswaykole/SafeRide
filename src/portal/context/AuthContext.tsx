@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { AUTH_TOKEN_KEY, AUTH_USER_KEY, getApiBaseUrl, authFetch } from '../config/api';
 
 export type UserRole = 'owner' | 'admin' | 'driver';
@@ -53,6 +53,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   });
 
   const isAdmin = user?.role === 'owner' || user?.role === 'admin';
+  const userRef = useRef<AuthUser | null>(user);
+  userRef.current = user;
   const activeVehicleId = isAdmin ? selectedVehicleId : (user?.vehicle_id ?? 1);
   const activeVehicle =
     vehicles.find((v) => v.id === activeVehicleId) ??
@@ -79,12 +81,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [token]);
 
   useEffect(() => {
-    if (token && user) {
+    if (token && user?.id) {
       refreshVehicles();
     } else {
       setVehicles([]);
     }
-  }, [token, user, refreshVehicles]);
+  }, [token, user?.id, refreshVehicles]);
 
   const logout = useCallback(() => {
     localStorage.removeItem(AUTH_TOKEN_KEY);
@@ -110,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     authFetch(`${getApiBaseUrl()}/api/auth/me`)
       .then(async (res) => {
-        if (res.status === 404 && user) {
+        if (res.status === 404 && userRef.current) {
           return;
         }
         if (!res.ok) {
@@ -135,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [token, logout, user]);
+  }, [token, logout]);
 
   const applyAuthSession = useCallback((accessToken: string, authUser: AuthUser) => {
     localStorage.setItem(AUTH_TOKEN_KEY, accessToken);

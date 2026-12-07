@@ -58,8 +58,10 @@ export const PortalLiveMonitor: React.FC = () => {
 
   const checkHardwareOnline = useCallback((lastSeen?: string) => {
     if (!lastSeen) return false;
-    const ms = new Date(lastSeen).getTime();
-    return Number.isFinite(ms) && Date.now() - ms <= 20000;
+    const normalized =
+      lastSeen.endsWith('Z') || /[+-]\d{2}:\d{2}$/.test(lastSeen) ? lastSeen : `${lastSeen}Z`;
+    const ms = new Date(normalized).getTime();
+    return Number.isFinite(ms) && Date.now() - ms <= 30000;
   }, []);
 
   const loadStatus = useCallback(async () => {

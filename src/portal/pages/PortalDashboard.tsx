@@ -124,9 +124,11 @@ export const PortalDashboard: React.FC = () => {
 
   const checkHardwareOnline = useCallback((lastSeen?: string) => {
     if (!lastSeen) return false;
-    const ms = new Date(lastSeen).getTime();
+    const normalized =
+      lastSeen.endsWith('Z') || /[+-]\d{2}:\d{2}$/.test(lastSeen) ? lastSeen : `${lastSeen}Z`;
+    const ms = new Date(normalized).getTime();
     if (!Number.isFinite(ms)) return false;
-    return Date.now() - ms <= 20000;
+    return Date.now() - ms <= 30000;
   }, []);
 
   const fetchDashboardData = useCallback(async () => {
@@ -184,18 +186,28 @@ export const PortalDashboard: React.FC = () => {
   useEffect(() => {
     if (!lastMessage || typeof lastMessage !== 'object') return;
     const msg = lastMessage as Partial<VehicleStatus> & { type?: string };
-    if (msg.alcohol_level !== undefined || msg.safety_state !== undefined || msg.risk_score !== undefined) {
+    if (
+      msg.current_risk_score !== undefined ||
+      msg.current_status !== undefined ||
+      msg.alcohol_value !== undefined ||
+      msg.alcohol_level !== undefined ||
+      msg.safety_state !== undefined ||
+      msg.risk_score !== undefined ||
+      msg.engine_state !== undefined
+    ) {
       setStatus((prev) => ({ ...prev, ...msg }));
       lastSeenRef.current = new Date().toISOString();
       setHardwareConnected(true);
       lastSyncRef.current = Date.now();
       setSecondsSinceSync(0);
-      if (typeof msg.risk_score === 'number') {
-        setRiskTrend((prev) => [...prev.slice(-19), msg.risk_score as number]);
+      const nextRisk = msg.current_risk_score ?? msg.risk_score;
+      if (typeof nextRisk === 'number') {
+        setRiskTrend((prev) => [...prev.slice(-19), nextRisk]);
       }
+      const alcVal = Number(msg.alcohol_value ?? (msg.alcohol_level ?? 0) * 1000) || 0;
       const waveVal = Math.min(
         95,
-        Math.max(10, Math.round((Number(msg.alcohol_level) || 0) * 180 + (Number(msg.risk_score) || 12) * 0.6))
+        Math.max(10, Math.round(alcVal * 0.12 + (Number(nextRisk) || 12) * 0.6))
       );
       setWaveform((prev) => [...prev.slice(-19), waveVal]);
     }
