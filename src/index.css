@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --scroll-p: 0;
+  }
+
+  html,
+  body {
+    background-color: #cfe0e3;
+    color: #123744;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+.custom-vehicle-marker {
+  background: transparent;
+  border: none;
+}
+
+.vehicle-marker-wrapper {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-radar-ring {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(8, 125, 128, 0.38);
+  animation: radar-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.vehicle-radar-ring.critical {
+  background: rgba(185, 67, 67, 0.45);
+}
+
+.vehicle-core-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #087d80;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(6, 47, 61, 0.45);
+}
+
+.vehicle-core-dot.critical {
+  background: #b94343;
+}
+
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
