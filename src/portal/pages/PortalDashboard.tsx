@@ -42,6 +42,7 @@ interface VehicleStatus {
   speed?: number;
   risk_score?: number;
   current_risk_score?: number;
+  status?: string;
   safety_state?: string;
   current_status?: string;
   relay_cutoff?: boolean;
@@ -51,6 +52,7 @@ interface VehicleStatus {
   owner_cutoff?: boolean;
   admin_cutoff?: boolean;
   critical_active?: boolean;
+  critical_latched?: boolean;
   last_seen?: string;
   last_updated?: string;
 }
@@ -185,8 +187,28 @@ export const PortalDashboard: React.FC = () => {
   // Live WebSocket updates
   useEffect(() => {
     if (!lastMessage || typeof lastMessage !== 'object') return;
-    const msg = lastMessage as Partial<VehicleStatus> & { type?: string };
+    const msg = lastMessage as Partial<VehicleStatus> & { type?: string; id?: number; reason?: string };
+
+    if (msg.type === 'safety_event' && msg.id) {
+      setEvents((prev) => {
+        if (prev.some((e) => e.id === msg.id)) return prev;
+        const nextEv: PortalSafetyEvent = {
+          id: msg.id as number,
+          vehicle_id: msg.vehicle_id,
+          status: msg.status,
+          reason: msg.reason,
+          risk_score: msg.risk_score,
+          engine_state: msg.engine_state,
+          timestamp: new Date().toISOString(),
+        };
+        return [nextEv, ...prev].slice(0, 20);
+      });
+      return;
+    }
+
     if (
+      msg.type === 'vehicle_status' ||
+      msg.status !== undefined ||
       msg.current_risk_score !== undefined ||
       msg.current_status !== undefined ||
       msg.alcohol_value !== undefined ||
@@ -195,19 +217,24 @@ export const PortalDashboard: React.FC = () => {
       msg.risk_score !== undefined ||
       msg.engine_state !== undefined
     ) {
-      setStatus((prev) => ({ ...prev, ...msg }));
+      setStatus((prev) => ({
+        ...prev,
+        ...msg,
+        current_status: msg.status ?? msg.current_status ?? msg.safety_state ?? prev.current_status,
+        current_risk_score: msg.risk_score ?? msg.current_risk_score ?? prev.current_risk_score,
+      }));
       lastSeenRef.current = new Date().toISOString();
       setHardwareConnected(true);
       lastSyncRef.current = Date.now();
       setSecondsSinceSync(0);
-      const nextRisk = msg.current_risk_score ?? msg.risk_score;
+      const nextRisk = msg.risk_score ?? msg.current_risk_score;
       if (typeof nextRisk === 'number') {
         setRiskTrend((prev) => [...prev.slice(-19), nextRisk]);
       }
       const alcVal = Number(msg.alcohol_value ?? (msg.alcohol_level ?? 0) * 1000) || 0;
       const waveVal = Math.min(
         95,
-        Math.max(10, Math.round(alcVal * 0.12 + (Number(nextRisk) || 12) * 0.6))
+        Math.max(10, Math.round(alcVal * 0.08 + (Number(nextRisk) || 10) * 0.7))
       );
       setWaveform((prev) => [...prev.slice(-19), waveVal]);
     }
@@ -266,14 +293,20 @@ export const PortalDashboard: React.FC = () => {
     }
   };
 
-  const resolvedStatus = (status.current_status || status.safety_state || 'SAFE').toUpperCase();
+  const resolvedStatus = (
+    status.current_status ||
+    status.status ||
+    status.safety_state ||
+    'SAFE'
+  ).toUpperCase();
   const resolvedRisk = status.current_risk_score ?? status.risk_score ?? 0;
   const isOwnerCutoff = Boolean(status.admin_cutoff || status.owner_cutoff);
   const isRelayCut = Boolean(
     status.relay_cutoff ||
       status.relay_state === 'OFF' ||
       status.engine_state === 'OFF' ||
-      status.critical_active
+      status.critical_active ||
+      status.critical_latched
   );
   const isCritical = isRelayCut || resolvedStatus === 'CRITICAL';
   const isWarning = !isCritical && resolvedStatus === 'WARNING';
@@ -281,7 +314,7 @@ export const PortalDashboard: React.FC = () => {
 
   const rawAlcohol = status.alcohol_value ?? (status.alcohol_level ?? 0) * 1000;
   const alcoholStatus: SensorCardStatus =
-    rawAlcohol >= 450 ? 'critical' : rawAlcohol >= 300 ? 'warning' : 'safe';
+    rawAlcohol > 1000 ? 'critical' : rawAlcohol >= 700 ? 'warning' : 'safe';
   const tempVal = status.temperature ?? 26.4;
   const tempStatus: SensorCardStatus =
     tempVal > 45 ? 'critical' : tempVal > 36 ? 'warning' : 'safe';

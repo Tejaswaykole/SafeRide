@@ -172,9 +172,9 @@ export const PortalLiveMonitor: React.FC = () => {
                   status={
                     !hardwareConnected
                       ? 'neutral'
-                      : alc >= 450
+                      : alc > 1000
                       ? 'critical'
-                      : alc >= 300
+                      : alc >= 700
                       ? 'warning'
                       : 'safe'
                   }
