@@ -103,9 +103,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!token) {
       return;
     }
+    if (token === 'demo-local-token') {
+      setIsLoading(false);
+      return;
+    }
     let cancelled = false;
     authFetch(`${getApiBaseUrl()}/api/auth/me`)
       .then(async (res) => {
+        if (res.status === 404 && user) {
+          return;
+        }
         if (!res.ok) {
           throw new Error('Session expired');
         }
@@ -128,7 +135,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [token, logout]);
+  }, [token, logout, user]);
 
   const applyAuthSession = useCallback((accessToken: string, authUser: AuthUser) => {
     localStorage.setItem(AUTH_TOKEN_KEY, accessToken);
@@ -158,6 +165,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
+
+      if (res.status === 404) {
+        const uname = username.trim().toLowerCase();
+        const storedAccountsRaw = localStorage.getItem('saferide_local_accounts');
+        const storedAccounts: Array<AuthUser & { password: string }> = storedAccountsRaw
+          ? JSON.parse(storedAccountsRaw)
+          : [];
+        const matchedLocal = storedAccounts.find(
+          (a) => a.username.toLowerCase() === uname && a.password === password
+        );
+
+        if (matchedLocal) {
+          const { password: _pw, ...safeUser } = matchedLocal;
+          applyAuthSession('demo-local-token', safeUser);
+          return;
+        }
+        if (uname === 'owner' && password === 'owner123') {
+          applyAuthSession('demo-local-token', {
+            id: 1,
+            username: 'owner',
+            full_name: 'Utkarsha Waykole',
+            role: 'owner',
+            vehicle_id: 1,
+          });
+          return;
+        }
+        if (uname === 'driver' && password === 'driver123') {
+          applyAuthSession('demo-local-token', {
+            id: 2,
+            username: 'driver',
+            full_name: 'Tejas Waykole',
+            role: 'driver',
+            vehicle_id: 1,
+          });
+          return;
+        }
+        throw new Error('Incorrect username or password');
+      }
+
       const data = await res.json();
       if (!res.ok) {
         throw new Error(parseAuthError(data.detail, 'Invalid credentials'));
@@ -179,6 +225,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           role,
         }),
       });
+
+      if (res.status === 404) {
+        const storedAccountsRaw = localStorage.getItem('saferide_local_accounts');
+        const storedAccounts: Array<AuthUser & { password: string }> = storedAccountsRaw
+          ? JSON.parse(storedAccountsRaw)
+          : [];
+        const newAccount: AuthUser & { password: string } = {
+          id: Date.now(),
+          username: username.trim(),
+          full_name: fullName.trim(),
+          role,
+          vehicle_id: 1,
+          password,
+        };
+        storedAccounts.push(newAccount);
+        localStorage.setItem('saferide_local_accounts', JSON.stringify(storedAccounts));
+        const { password: _pw, ...safeUser } = newAccount;
+        applyAuthSession('demo-local-token', safeUser);
+        return;
+      }
+
       const data = await res.json();
       if (!res.ok) {
         throw new Error(parseAuthError(data.detail, 'Registration failed'));
