@@ -23,12 +23,12 @@
   }
 }
 
-/* SafeRide Dark Mode Palette */
+/* SafeRide Pure Black Dark Mode Palette */
 html.dark,
 html.dark body {
   color-scheme: dark;
-  background-color: #071820;
-  color: #d6eaed;
+  background-color: #000000;
+  color: #e5e5e5;
 }
 
 html.dark .bg-\[\#cfe0e3\],
@@ -38,7 +38,7 @@ html.dark .bg-\[\#cfe0e3\]\/75,
 html.dark .bg-\[\#cfe0e3\]\/80,
 html.dark .bg-\[\#cfe0e3\]\/85,
 html.dark .bg-\[\#cfe0e3\]\/90 {
-  background-color: #0b222c !important;
+  background-color: #000000 !important;
 }
 
 html.dark .bg-\[\#e2eff0\],
@@ -47,41 +47,50 @@ html.dark .bg-\[\#e2eff0\]\/85,
 html.dark .bg-\[\#e2eff0\]\/90,
 html.dark .bg-\[\#e2eff0\]\/92,
 html.dark .bg-\[\#e2eff0\]\/95 {
-  background-color: #0e2c38 !important;
+  background-color: #0c0c0c !important;
+}
+
+html.dark .bg-\[\#062f3d\],
+html.dark .bg-\[\#123744\],
+html.dark .bg-\[\#123744\]\/60,
+html.dark .bg-\[\#123744\]\/70 {
+  background-color: #090909 !important;
 }
 
 html.dark .border-\[\#b9d3d7\],
 html.dark .border-\[\#b9d3d7\]\/50,
-html.dark .border-\[\#b9d3d7\]\/70 {
-  border-color: #1c4a5b !important;
+html.dark .border-\[\#b9d3d7\]\/70,
+html.dark .border-\[\#123744\],
+html.dark .border-\[\#1d4d5e\] {
+  border-color: #262626 !important;
 }
 
 html.dark .text-\[\#062f3d\],
 html.dark .text-\[\#062f3d\]\/75 {
-  color: #e6f4f6 !important;
+  color: #ffffff !important;
 }
 
 html.dark .text-\[\#123744\],
 html.dark .text-\[\#123744\]\/80,
 html.dark .text-\[\#123744\]\/90 {
-  color: #c8e1e6 !important;
+  color: #e5e5e5 !important;
 }
 
 html.dark .text-\[\#55737c\],
 html.dark .text-\[\#55737c\]\/80 {
-  color: #8db2b9 !important;
+  color: #a3a3a3 !important;
 }
 
 html.dark .from-\[\#d8e8ea\] {
-  --tw-gradient-from: #0a1f29 var(--tw-gradient-from-position) !important;
+  --tw-gradient-from: #0d0d0d var(--tw-gradient-from-position) !important;
 }
 
 html.dark .via-\[\#cfe0e3\] {
-  --tw-gradient-via: #081a23 var(--tw-gradient-via-position) !important;
+  --tw-gradient-via: #050505 var(--tw-gradient-via-position) !important;
 }
 
 html.dark .to-\[\#bfd4d8\] {
-  --tw-gradient-to: #06151c var(--tw-gradient-to-position) !important;
+  --tw-gradient-to: #000000 var(--tw-gradient-to-position) !important;
 }
 
 .custom-vehicle-marker {

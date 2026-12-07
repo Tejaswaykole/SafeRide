@@ -1,4 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useTheme } from '../portal/context/ThemeContext';
 
 /**
  * Subtle, scroll-driven ambient background layer.
@@ -7,6 +8,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
  */
 export function AmbientBackground() {
   const prefersReduced = useReducedMotion();
+  const { isDark } = useTheme();
   const { scrollYProgress } = useScroll();
 
   const orbTopX = useTransform(scrollYProgress, [0, 0.5, 1], ['-6%', '8%', '-4%']);
@@ -17,14 +19,17 @@ export function AmbientBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#cfe0e3]"
+      className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden ${
+        isDark ? 'bg-black' : 'bg-[#cfe0e3]'
+      }`}
     >
-      {/* Base vertical blue-grey atmospheric gradient */}
+      {/* Base vertical atmospheric gradient */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            'linear-gradient(180deg, #d7e6e9 0%, #cfe0e3 36%, #c6dadd 72%, #cfe0e3 100%)',
+          background: isDark
+            ? 'linear-gradient(180deg, #000000 0%, #050505 50%, #000000 100%)'
+            : 'linear-gradient(180deg, #d7e6e9 0%, #cfe0e3 36%, #c6dadd 72%, #cfe0e3 100%)',
         }}
       />
 
