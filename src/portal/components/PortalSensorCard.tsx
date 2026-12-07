@@ -67,12 +67,12 @@ export const PortalSensorCard: React.FC<PortalSensorCardProps> = ({
           <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#55737c]">
             {title}
           </span>
-          <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="text-2xl font-bold text-[#062f3d] tracking-tight tabular-nums">
+          <div className="mt-2.5 flex items-baseline gap-1.5">
+            <span className="text-3xl sm:text-4xl font-extrabold text-[#062f3d] tracking-tight tabular-nums">
               {value}
             </span>
             {unit && (
-              <span className="text-xs font-medium text-[#55737c]">{unit}</span>
+              <span className="text-sm font-semibold text-[#55737c]">{unit}</span>
             )}
           </div>
         </div>

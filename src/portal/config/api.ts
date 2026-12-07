@@ -17,7 +17,13 @@ export const getApiBaseUrl = (): string => {
     return envApiUrl.replace(/\/+$/, '');
   }
   const host = getHost();
-  if (host !== 'localhost' && host !== '127.0.0.1' && !host.startsWith('192.168.') && !host.startsWith('10.')) {
+  if (
+    host !== 'localhost' &&
+    host !== '127.0.0.1' &&
+    !host.startsWith('192.168.') &&
+    !host.startsWith('10.') &&
+    !host.startsWith('172.')
+  ) {
     return 'https://saferide-9s02.onrender.com';
   }
   const protocol = typeof window !== 'undefined' && window.location.protocol === 'https:' ? 'https:' : 'http:';

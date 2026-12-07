@@ -323,23 +323,23 @@ export const PortalDashboard: React.FC = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className={`rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-3 shadow-md ${
+            className={`rounded-2xl p-5 sm:p-6 border flex flex-wrap items-center justify-between gap-4 shadow-md ${
               isCritical
                 ? 'bg-[#b94343] text-white border-[#922d2d]'
                 : 'bg-[#062f3d] text-[#e2eff0] border-[#087d80]'
             }`}
           >
-            <div className="flex items-center gap-3">
-              <ShieldAlert className="w-5 h-5 shrink-0" />
+            <div className="flex items-center gap-4">
+              <ShieldAlert className="w-7 h-7 shrink-0" />
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider">
+                <div className="text-sm sm:text-base font-extrabold uppercase tracking-wider">
                   {isCritical
                     ? isOwnerCutoff
                       ? 'Owner Remote Ignition Cutoff Active'
                       : 'Critical Safety Lockout Engaged'
                     : 'Command Feedback'}
                 </div>
-                <div className="text-xs opacity-90 mt-0.5">
+                <div className="text-sm opacity-95 mt-0.5">
                   {actionToast ||
                     'Vehicle relay has been immobilized for driver safety. Owner reset required to resume.'}
                 </div>
@@ -350,9 +350,9 @@ export const PortalDashboard: React.FC = () => {
                 type="button"
                 onClick={handleReset}
                 disabled={actionLoading !== null}
-                className="px-3.5 py-2 rounded-xl bg-white text-[#b94343] text-xs font-bold hover:bg-[#e2eff0] transition-colors flex items-center gap-1.5"
+                className="px-5 py-3 rounded-xl bg-white text-[#b94343] text-sm font-extrabold hover:bg-[#e2eff0] transition-colors flex items-center gap-2 shadow-sm"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-4 h-4" />
                 Restore Ignition
               </button>
             )}
@@ -366,37 +366,37 @@ export const PortalDashboard: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-7 rounded-3xl bg-[#062f3d] text-[#e2eff0] p-6 shadow-xl border border-[#123744] flex flex-col justify-between"
+          className="lg:col-span-7 rounded-3xl bg-[#062f3d] text-[#e2eff0] p-7 sm:p-8 shadow-xl border border-[#123744] flex flex-col justify-between min-h-[260px]"
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#123744] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9adfe1]">
-                  {hardwareConnected ? (
-                    <>
-                      <Wifi className="w-3.5 h-3.5 text-[#16865f]" />
-                      Hardware Online · {secondsSinceSync}s ago
-                    </>
-                  ) : (
-                    <>
-                      <WifiOff className="w-3.5 h-3.5 text-[#a66a12]" />
-                      Hardware Disconnected · {isConnected ? 'WS Ready' : 'Polling'}
-                    </>
-                  )}
-                </div>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#123744] text-xs font-bold uppercase tracking-[0.14em] text-[#9adfe1]">
+                {hardwareConnected ? (
+                  <>
+                    <Wifi className="w-4 h-4 text-[#16865f]" />
+                    Hardware Online · {secondsSinceSync}s ago
+                  </>
+                ) : (
+                  <>
+                    <WifiOff className="w-4 h-4 text-[#a66a12]" />
+                    Hardware Disconnected · {isConnected ? 'WS Ready' : 'Polling'}
+                  </>
+                )}
+              </div>
+              <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
                 {activeVehicle?.vehicle_name || status.name || 'SafeRide EV-01'}
               </h2>
-              <p className="text-xs text-[#9ec4cb] mt-1 font-mono">
+              <p className="text-sm text-[#9ec4cb] mt-1.5 font-mono">
                 {activeVehicle?.device_id || status.plate_number || 'SAFERIDE-001'} · Vehicle #{vehicleId}
               </p>
             </div>
 
             <div className="text-right">
-              <div className="text-[11px] uppercase tracking-wider text-[#8db2b9]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#8db2b9]">
                 Safety State
               </div>
               <div
-                className={`mt-1.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase ${
+                className={`mt-2 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm sm:text-base font-extrabold uppercase ${
                   isCritical
                     ? 'bg-[#b94343] text-white'
                     : isWarning
@@ -404,20 +404,20 @@ export const PortalDashboard: React.FC = () => {
                     : 'bg-[#16865f] text-white'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
                 {resolvedStatus}
               </div>
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-[#123744]">
+          <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t border-[#123744]">
             <div>
-              <div className="text-[11px] text-[#8db2b9] uppercase tracking-wider">
+              <div className="text-xs font-semibold text-[#8db2b9] uppercase tracking-wider">
                 Engine / Relay
               </div>
-              <div className="mt-1 flex items-center gap-2 text-lg font-bold text-white">
+              <div className="mt-1.5 flex items-center gap-2.5 text-xl sm:text-2xl font-extrabold text-white">
                 <Power
-                  className={`w-5 h-5 ${
+                  className={`w-6 h-6 shrink-0 ${
                     !hardwareConnected
                       ? 'text-[#8db2b9]'
                       : engineActive
@@ -430,14 +430,14 @@ export const PortalDashboard: React.FC = () => {
             </div>
 
             <div>
-              <div className="text-[11px] text-[#8db2b9] uppercase tracking-wider">
+              <div className="text-xs font-semibold text-[#8db2b9] uppercase tracking-wider">
                 Overall Risk Score
               </div>
-              <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-2xl font-bold text-white tabular-nums">
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="text-4xl sm:text-5xl font-extrabold text-white tabular-nums leading-none">
                   {hardwareConnected ? Math.round(resolvedRisk) : '--'}
                 </span>
-                {hardwareConnected && <span className="text-xs text-[#8db2b9]">/ 100</span>}
+                {hardwareConnected && <span className="text-sm font-semibold text-[#8db2b9]">/ 100</span>}
               </div>
             </div>
 
@@ -445,9 +445,9 @@ export const PortalDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={fetchDashboardData}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#123744] hover:bg-[#087d80] text-xs font-semibold text-[#e2eff0] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#123744] hover:bg-[#087d80] text-sm font-bold text-[#e2eff0] transition-colors"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
+                <RefreshCw className="w-4 h-4" />
                 Sync Now
               </button>
             </div>
@@ -459,45 +459,49 @@ export const PortalDashboard: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.06 }}
-          className="lg:col-span-5 rounded-3xl bg-[#e2eff0]/95 border border-[#b9d3d7] p-6 shadow-md flex flex-col justify-between"
+          className="lg:col-span-5 rounded-3xl bg-[#e2eff0]/95 border border-[#b9d3d7] p-7 sm:p-8 shadow-md flex flex-col justify-between min-h-[260px]"
         >
           <div>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#062f3d] uppercase tracking-wider">
+              <h3 className="text-base font-extrabold text-[#062f3d] uppercase tracking-wider">
                 Vehicle &amp; Owner Controls
               </h3>
-              <ShieldCheck className="w-4 h-4 text-[#087d80]" />
+              <ShieldCheck className="w-5 h-5 text-[#087d80]" />
             </div>
 
-            <div className="mt-4 space-y-2.5">
-              <div className="p-3 rounded-xl bg-[#cfe0e3]/80 border border-[#b9d3d7] flex items-center justify-between">
-                <span className="text-xs text-[#55737c] flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-[#087d80]" />
+            <div className="mt-5 space-y-3">
+              <div className="p-4 rounded-xl bg-[#cfe0e3]/80 border border-[#b9d3d7] flex items-center justify-between">
+                <span className="text-sm font-medium text-[#55737c] flex items-center gap-2.5">
+                  <UserCheck className="w-5 h-5 text-[#087d80]" />
                   Owner
                 </span>
-                <span className="text-xs font-bold text-[#062f3d]">Utkarsha Waykole</span>
+                <span className="text-sm sm:text-base font-extrabold text-[#062f3d]">
+                  Utkarsha Waykole
+                </span>
               </div>
-              <div className="p-3 rounded-xl bg-[#cfe0e3]/80 border border-[#b9d3d7] flex items-center justify-between">
-                <span className="text-xs text-[#55737c] flex items-center gap-2">
-                  <Car className="w-4 h-4 text-[#087d80]" />
+              <div className="p-4 rounded-xl bg-[#cfe0e3]/80 border border-[#b9d3d7] flex items-center justify-between">
+                <span className="text-sm font-medium text-[#55737c] flex items-center gap-2.5">
+                  <Car className="w-5 h-5 text-[#087d80]" />
                   Driver
                 </span>
-                <span className="text-xs font-bold text-[#062f3d]">Tejas Waykole</span>
+                <span className="text-sm sm:text-base font-extrabold text-[#062f3d]">
+                  Tejas Waykole
+                </span>
               </div>
             </div>
           </div>
 
           {isAdmin ? (
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-3.5">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={handleCutoff}
                 disabled={actionLoading !== null || !engineActive}
-                className="py-2.5 px-3 rounded-xl bg-[#b94343] hover:bg-[#993333] text-white text-xs font-bold shadow-sm transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                className="py-3.5 px-4 rounded-xl bg-[#b94343] hover:bg-[#993333] text-white text-sm font-extrabold shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <Power className="w-3.5 h-3.5" />
+                <Power className="w-4 h-4" />
                 {actionLoading === 'cutoff' ? 'Cutting Off...' : 'Off Relay / Engine'}
               </motion.button>
               <motion.button
@@ -506,14 +510,14 @@ export const PortalDashboard: React.FC = () => {
                 type="button"
                 onClick={handleReset}
                 disabled={actionLoading !== null}
-                className="py-2.5 px-3 rounded-xl bg-[#16865f] hover:bg-[#11694a] text-white text-xs font-bold shadow-sm transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                className="py-3.5 px-4 rounded-xl bg-[#16865f] hover:bg-[#11694a] text-white text-sm font-extrabold shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-4 h-4" />
                 {actionLoading === 'reset' ? 'Resetting...' : 'Reset / Turn On'}
               </motion.button>
             </div>
           ) : (
-            <div className="mt-5 p-3 rounded-xl bg-[#cfe0e3]/60 border border-[#b9d3d7] text-[11px] text-[#55737c]">
+            <div className="mt-6 p-3.5 rounded-xl bg-[#cfe0e3]/60 border border-[#b9d3d7] text-xs text-[#55737c]">
               Remote ignition cutoff and system reset are restricted to the Vehicle Owner.
             </div>
           )}
