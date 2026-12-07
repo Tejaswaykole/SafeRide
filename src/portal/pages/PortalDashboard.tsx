@@ -362,11 +362,19 @@ export const PortalDashboard: React.FC = () => {
 
       {/* Top Row: Engine Hero + Vehicle & Owner Controls */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Engine Hero Widget */}
+        {/* Engine Hero Widget (Dynamic Condition Theme: Safe=Green, Warning=Yellow, Critical=Red) */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-7 rounded-3xl bg-[#062f3d] text-[#e2eff0] p-7 sm:p-8 shadow-xl border border-[#123744] flex flex-col justify-between min-h-[260px]"
+          className={`lg:col-span-7 rounded-3xl text-white p-7 sm:p-8 shadow-xl border flex flex-col justify-between min-h-[260px] transition-colors duration-500 ${
+            !hardwareConnected
+              ? 'bg-[#062f3d] border-[#123744]'
+              : isCritical
+              ? 'bg-gradient-to-br from-[#7f1d1d] via-[#991b1b] to-[#450a0a] border-[#ef4444]/80'
+              : isWarning
+              ? 'bg-gradient-to-br from-[#78350f] via-[#b45309] to-[#451a03] border-[#f59e0b]/80'
+              : 'bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#022c22] border-[#10b981]/80'
+          }`}
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
