@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Menu, ShieldCheck, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useAuth } from '../portal/context/AuthContext';
 
 interface NavbarProps {
   onOpenLoginModal?: () => void;
@@ -19,14 +18,13 @@ export function Navbar({ onOpenLoginModal }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('home');
   const navigate = useNavigate();
-  const { user } = useAuth();
 
   const handlePortalClick = () => {
     if (onOpenLoginModal) {
       onOpenLoginModal();
       return;
     }
-    navigate(user ? '/portal' : '/login');
+    navigate('/login');
   };
 
   useEffect(() => {
@@ -101,7 +99,7 @@ export function Navbar({ onOpenLoginModal }: NavbarProps) {
             onClick={handlePortalClick}
             className="rounded-lg border border-[#062f3d] bg-[#062f3d] px-4 py-2 text-sm font-semibold text-[#e2eff0] transition-colors hover:border-[#087d80] hover:bg-[#087d80]"
           >
-            {user ? 'Open Portal' : 'Login'}
+            Login
           </motion.button>
         </nav>
 
@@ -148,7 +146,7 @@ export function Navbar({ onOpenLoginModal }: NavbarProps) {
                 }}
                 className="mt-1 rounded-lg bg-[#062f3d] px-4 py-2.5 text-left text-sm font-semibold text-[#e2eff0]"
               >
-                {user ? 'Open Portal' : 'Login'}
+                Login
               </button>
             </div>
           </motion.div>
