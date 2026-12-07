@@ -166,7 +166,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ username, password }),
       });
 
-      if (res.status === 404) {
+      let data: { detail?: unknown; access_token?: string; user?: AuthUser } = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+
+      const isNotFound =
+        res.status === 404 ||
+        (!res.ok && String(data?.detail || '').toLowerCase() === 'not found');
+
+      if (isNotFound) {
         const uname = username.trim().toLowerCase();
         const storedAccountsRaw = localStorage.getItem('saferide_local_accounts');
         const storedAccounts: Array<AuthUser & { password: string }> = storedAccountsRaw
@@ -204,8 +215,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error('Incorrect username or password');
       }
 
-      const data = await res.json();
-      if (!res.ok) {
+      if (!res.ok || !data.access_token || !data.user) {
         throw new Error(parseAuthError(data.detail, 'Invalid credentials'));
       }
       applyAuthSession(data.access_token, data.user);
