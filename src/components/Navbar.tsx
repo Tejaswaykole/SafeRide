@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Menu, ShieldCheck, X } from 'lucide-react';
+import { Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTheme } from '../portal/context/ThemeContext';
 
 interface NavbarProps {
   onOpenLoginModal?: () => void;
@@ -18,6 +19,7 @@ export function Navbar({ onOpenLoginModal }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('home');
   const navigate = useNavigate();
+  const { isDark, toggleTheme } = useTheme();
 
   const handlePortalClick = () => {
     if (onOpenLoginModal) {
@@ -92,6 +94,15 @@ export function Navbar({ onOpenLoginModal }: NavbarProps) {
               </a>
             );
           })}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="rounded-lg border border-[#b9d3d7] bg-[#cfe0e3]/75 p-2 text-[#123744] transition-colors hover:border-[#087d80] hover:text-[#087d80]"
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
           <motion.button
             type="button"
             whileHover={{ y: -1 }}
@@ -103,15 +114,25 @@ export function Navbar({ onOpenLoginModal }: NavbarProps) {
           </motion.button>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center rounded-lg border border-[#b9d3d7] bg-[#cfe0e3]/70 p-2 text-[#123744] md:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex items-center justify-center rounded-lg border border-[#b9d3d7] bg-[#cfe0e3]/70 p-2 text-[#123744]"
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label="Toggle navigation menu"
+            className="inline-flex items-center justify-center rounded-lg border border-[#b9d3d7] bg-[#cfe0e3]/70 p-2 text-[#123744]"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

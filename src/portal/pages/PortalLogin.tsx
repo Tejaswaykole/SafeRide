@@ -12,11 +12,15 @@ import {
   ArrowLeft,
   ArrowRight,
   AlertCircle,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { useAuth, type UserRole } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 export const PortalLogin: React.FC = () => {
   const { user, login, register } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [selectedRole, setSelectedRole] = useState<'owner' | 'driver'>('owner');
@@ -108,13 +112,24 @@ export const PortalLogin: React.FC = () => {
           Back to 3D Experience
         </Link>
 
-        <div className="flex items-center gap-2.5 bg-[#e2eff0]/95 backdrop-blur-md border border-[#b9d3d7] px-3.5 py-1.5 rounded-full shadow-sm">
-          <div className="w-7 h-7 rounded-lg bg-[#062f3d] flex items-center justify-center">
-            <ShieldCheck className="w-4 h-4 text-[#e2eff0]" />
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="p-2 rounded-full bg-[#e2eff0]/95 backdrop-blur-md border border-[#b9d3d7] text-[#062f3d] hover:border-[#087d80] transition-colors shadow-sm"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <div className="flex items-center gap-2.5 bg-[#e2eff0]/95 backdrop-blur-md border border-[#b9d3d7] px-3.5 py-1.5 rounded-full shadow-sm">
+            <div className="w-7 h-7 rounded-lg bg-[#062f3d] flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4 text-[#e2eff0]" />
+            </div>
+            <span className="font-bold tracking-tight text-sm text-[#062f3d]">
+              SafeRide <span className="text-[#087d80] font-semibold">Portal</span>
+            </span>
           </div>
-          <span className="font-bold tracking-tight text-sm text-[#062f3d]">
-            SafeRide <span className="text-[#087d80] font-semibold">Portal</span>
-          </span>
         </div>
       </header>
 

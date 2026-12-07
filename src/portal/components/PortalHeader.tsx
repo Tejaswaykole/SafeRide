@@ -9,11 +9,14 @@ import {
   Cpu,
   LogOut,
   Menu,
+  Moon,
   RefreshCw,
+  Sun,
   UserCheck,
   Car,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { authFetch, getVehicleRestUrl } from '../config/api';
 import { formatISTDateTime, formatISTTime } from '../utils/time';
 
@@ -44,6 +47,7 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({ title, onOpenMenu })
     activeVehicleId,
     setActiveVehicleId,
   } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const vehicleId = activeVehicleId;
   const readStorageKey = `saferide_notif_read_id_${vehicleId}`;
@@ -233,6 +237,17 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({ title, onOpenMenu })
           <Clock className="w-3.5 h-3.5 text-[#087d80]" />
           <span>{clock} IST</span>
         </div>
+
+        {/* Theme Toggle */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="p-2 rounded-xl bg-[#cfe0e3]/80 border border-[#b9d3d7] text-[#123744] hover:border-[#087d80] transition-colors"
+        >
+          {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
 
         {/* Notifications Bell */}
         <div className="relative" ref={notifRef}>

@@ -8,6 +8,7 @@ import { CinematicExperience } from './components/CinematicExperience';
 import { ContactAndFooterSection } from './components/ContactAndFooterSection';
 import { SimulationProvider } from './simulation/SimulationContext';
 import { AuthProvider, useAuth } from './portal/context/AuthContext';
+import { ThemeProvider } from './portal/context/ThemeContext';
 import { PortalLogin } from './portal/pages/PortalLogin';
 import { PortalLayout } from './portal/components/PortalLayout';
 import { PortalDashboard } from './portal/pages/PortalDashboard';
@@ -53,44 +54,46 @@ const LandingPage: React.FC = () => (
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/login" element={<PortalLogin />} />
-            <Route
-              path="/portal"
-              element={
-                <ProtectedRoute>
-                  <PortalLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<PortalDashboard />} />
+      <ThemeProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/login" element={<PortalLogin />} />
               <Route
-                path="live"
+                path="/portal"
                 element={
-                  <AdminRoute>
-                    <PortalLiveMonitor />
-                  </AdminRoute>
+                  <ProtectedRoute>
+                    <PortalLayout />
+                  </ProtectedRoute>
                 }
-              />
-              <Route
-                path="sensors"
-                element={
-                  <AdminRoute>
-                    <PortalSensorData />
-                  </AdminRoute>
-                }
-              />
-              <Route path="map" element={<PortalVehicleMap />} />
-              <Route path="events" element={<PortalEvents />} />
-              <Route path="settings" element={<PortalSettings />} />
-            </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+              >
+                <Route index element={<PortalDashboard />} />
+                <Route
+                  path="live"
+                  element={
+                    <AdminRoute>
+                      <PortalLiveMonitor />
+                    </AdminRoute>
+                  }
+                />
+                <Route
+                  path="sensors"
+                  element={
+                    <AdminRoute>
+                      <PortalSensorData />
+                    </AdminRoute>
+                  }
+                />
+                <Route path="map" element={<PortalVehicleMap />} />
+                <Route path="events" element={<PortalEvents />} />
+                <Route path="settings" element={<PortalSettings />} />
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
     </MotionConfig>
   );
 }
